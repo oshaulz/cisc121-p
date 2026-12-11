@@ -123,7 +123,7 @@ def _merge_workspace_html(frame: dict[str, Any]) -> str:
         f'{html.escape(it["submitted_at"][11:])} '
         f'({html.escape(it["student_id"][-4:])})</span>'
         for it in frame["merged_buffer"]
-    ) or '<span style="color:#94a3b8">Waiting...</span>'
+    ) or '<span class="q-meta">Waiting...</span>'
 
     lp, rp = frame["left_ptr"], frame["right_ptr"]
     return (
@@ -200,17 +200,16 @@ def render_step_html(
             cards.append(
                 f'<div class="{cls}">'
                 f"<div><strong>#{pos}</strong> "
-                f'<span style="color:#64748b">orig #{rec["original_index"]}'
+                f'<span class="q-meta">orig #{rec["original_index"]}'
                 f"{tag}</span></div>"
                 f'<div class="q-time">'
                 f'{html.escape(rec["submitted_at"][11:])}</div>'
-                f'<div style="color:#64748b;font-size:11px">'
+                f'<div class="q-meta">'
                 f'{html.escape(rec["submitted_at"][:10])}</div>'
                 f'<div class="q-bar"><div class="q-fill" '
                 f'style="width:{pct}%;background:{bar_col}"></div></div>'
                 f'<div><strong>{html.escape(rec["student_id"])}</strong></div>'
-                f'<div style="color:#475569;overflow:hidden;'
-                f'text-overflow:ellipsis">'
+                f'<div class="q-file">'
                 f'{html.escape(rec["file_name"])}</div>{move_tag}</div>'
             )
         cards.append("</div>")
